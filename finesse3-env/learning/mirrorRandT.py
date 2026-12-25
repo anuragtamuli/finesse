@@ -12,7 +12,7 @@ base = finesse.Model()
 base.parse(""" 
 laser l1 P=1 f=0 phase=0
 space s1 l1.p1 m1.p1 L=1.0 nr=1.5
-mirror m1 R=0.5 T=0.5 phi=2*pi
+mirror m1 R=0.5 T=0.5 phi=180
 """)
 
 # creating a 'deep' copy of the base model.
@@ -32,6 +32,6 @@ ad ad_r m1.p1.o l1.f
 # We run the model to test the outputs of the detector for the current configuration
 sol = baseDetectors.run()
 
-print(sol['ad_t'], sol['ad_r'])
+print("Amplitude of transmitted wave: ", sol['ad_t'], "\nAmplitude of reflected wave: ", sol['ad_r'])
 
 baseActions = baseDetectors.deepcopy() # model with the detectors
